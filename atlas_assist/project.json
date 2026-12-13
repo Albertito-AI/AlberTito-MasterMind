@@ -1,0 +1,9 @@
+{
+  "project": "AlberTito-MasterMind",
+  "sources": [
+    "README.md",
+    "rif-project/README.md",
+    "rif-project/ethics/DATA_GOVERNANCE.md"
+  ],
+  "sample_query": "phase harmonics"
+}
