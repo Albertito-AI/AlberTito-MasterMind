@@ -14,7 +14,9 @@ def rif_coherence(
         Phase values in radians. The function reduces the selected oscillator
         axis.
     weights:
-        Optional non-negative weights broadcastable to the moved phase array.
+        Optional non-negative weights. A vector matching the oscillator count
+        weights that axis. Other shapes must broadcast to the phase array
+        with the oscillator axis moved to the front.
     axis:
         Axis along which oscillators are averaged.
 
@@ -34,7 +36,9 @@ def rif_coherence(
 
     weight_array = np.asarray(weights)
     if weight_array.ndim == 1 and weight_array.shape[0] == phasors.shape[0]:
-        weight_array = weight_array[:, None]
+        shape = (weight_array.size,) + (1,) * (phasors.ndim - 1)
+        weight_array = weight_array.reshape(shape)
+    weight_array = np.broadcast_to(weight_array, phasors.shape)
     weighted_phasors = phasors * weight_array
     numerator = np.sum(weighted_phasors, axis=0)
     denominator = np.sum(weight_array, axis=0)
