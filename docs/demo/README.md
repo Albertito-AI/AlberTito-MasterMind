@@ -38,7 +38,7 @@ the calculation uses the full NumPy-generated values.
 - [Actual JSON output](output.json)
 - [Data-derived SVG](demo.svg)
 - [Demo generator](../../scripts/readme_demo.py)
-- [Unchanged numerical implementation](../../rif-project/src/rif/rif.py)
+- [Numerical implementation](../../rif-project/src/rif/rif.py)
 
 The SVG positions the phase vectors from the input angles and displays the
 returned values. Eight aligned vectors overlap. This is a computational example,
@@ -48,13 +48,13 @@ causal meaning or scientific validity.
 
 ## Provenance
 
-Observed with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0 on Linux. The source was
+Originally observed with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0 on Linux. The source was
 read from commit
 [`ae51522058ccdfd117f014d10b08e2ad9a389229`](https://github.com/Albertito-AI/AlberTito-MasterMind/commit/ae51522058ccdfd117f014d10b08e2ad9a389229).
-The numerical implementation's SHA-256 is
+The original numerical implementation's SHA-256 was
 `17104a14a145ab58f9efb68c12b128b076c00ecf7d40caebeb2bdb3679d7fc51`.
-The generator records the actual module digest in its output.
+After the weighted-axis correction, Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0
+reproduced the same unweighted values and SVG. The JSON records the updated
+module digest under `source_module_sha256`.
 
-The runtime, existing examples, research claims and licence are unchanged by
-this documentation demonstration. General performance or scientific validation
-cannot be inferred from these three fixtures.
+These three fixtures establish neither general performance nor scientific validity.
