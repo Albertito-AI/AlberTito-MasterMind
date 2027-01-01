@@ -6,6 +6,8 @@
 
 **Status:** early research prototype. The repository contains toy simulations, mathematical utilities and research-governance templates. It does not establish the hypothesis, provide a clinical conclusion or constitute a medical device.
 
+The [research white paper](wiki/Whitepaper.md) uses four phase angles to show what a coherence score can establish and what would count against the hypothesis.
+
 ## See it in action
 
 Give the current API eight **synthetic phase angles** and it computes their
