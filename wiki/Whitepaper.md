@@ -2,7 +2,7 @@
 
 # Resonant Inference Field: an ambitious hypothesis that must remain defeasible
 
-Prepared for Albert Tan Sin Hon with AI assistance. Foundational paper: 2 November 2026. Documentation revision: 15 November 2026. This is a research design synthesis with a static implementation audit, not a new empirical result or independent peer review.
+Prepared for Albert Tan Sin Hon with AI assistance. Foundational paper: 2 November 2026. Documentation revision: 15 November 2026. Numerical addendum dated 1 January 2027. This is a research design synthesis with a static implementation audit, not a new empirical result or independent peer review.
 
 ## Abstract
 
@@ -26,9 +26,15 @@ $$
 
 Here $j$ indexes the oscillators being reduced, phases are in radians, and all quantities must describe the same defined observation. The triangle inequality gives $0\leq R\leq1$ under those assumptions. This bound does not establish valid phase extraction, meaningful biological coupling or consciousness.
 
-The [implementation](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/src/rif/rif.py#L27-L41) requires a specific caution. Static inspection identifies a defect for one-dimensional phases with matching one-dimensional weights. For phases $[0,\pi]$, phasors have shape $(2,)$. Weights $[1,1]$ are expanded to $(2,1)$. Their product broadcasts to $(2,2)$; reduction along axis zero then yields a two-element result with magnitudes approximately $[1,1]$, instead of the intended scalar approximately zero. This is a derivation from the source, not a newly executed test. The current [tests](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/tests/test_rif.py) do not cover this weighted case. The mathematical definition above must not be mistaken for a claim that all supported-looking inputs implement it correctly.
+The [November implementation](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/src/rif/rif.py#L27-L41) requires a specific caution. Static inspection identifies a defect for one-dimensional phases with matching one-dimensional weights. For phases $[0,\pi]$, phasors have shape $(2,)$. Weights $[1,1]$ are expanded to $(2,1)$. Their product broadcasts to $(2,2)$; reduction along axis zero then yields a two-element result with magnitudes approximately $[1,1]$, instead of the intended scalar approximately zero. This is a derivation from the source, not a newly executed test. The [November tests](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/tests/test_rif.py) do not cover this weighted case. The mathematical definition above must not be mistaken for a claim that all supported-looking inputs implement it correctly.
 
-The unweighted path computes an ordinary circular mean over the selected axis. Empty inputs, non-finite values, negative or zero-total weights, dimensional contracts and axis selection need explicit validation and regression coverage before research use. A correction to the weighted implementation is separate work from this documentation revision.
+### Numerical addendum, 1 January 2027
+
+The November finding concerns the linked historical revision. The [revised calculation](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/main/rif-project/src/rif/rif.py) places a matching weight vector along the oscillator axis and normalises each group separately. For the two opposing phases above, equal weights give a scalar close to zero. Weights of one and three give $|1-3|/(1+3)=0.5$. The example is unchanged if the same positive factor multiplies both weights.
+
+A zero result and an undefined result have different meanings. Two opposing contributions can cancel. If every weight is zero, the formula has no denominator and the implementation raises `ValueError`. It also rejects negative weights, complex or non-finite inputs and empty phase arrays. Normalising each group first by its largest weight avoids a fixed minimum denominator that would change the answer at small scales. The [package guide](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/main/rif-project/README.md#weighted-circular-coherence) gives a worked example. These corrections concern arithmetic alone.
+
+### Interpretation of the other outputs
 
 The function named `ignition_probability` applies
 
@@ -42,7 +48,7 @@ Without an independently labelled outcome, fitted parameters, calibration assess
 
 Take four equal, unweighted phase angles. For $[0,0,0,0]$, the phasors sum to four and $R=1$. For $[0,\pi/2,\pi,3\pi/2]$, they cancel and $R=0$, apart from numerical rounding. At $R=\theta$, the logistic score is $1/2$, for any finite $\beta$. These are mathematical checks, not biological findings.
 
-The repository's separate eight-angle [synthetic demonstration](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/docs/demo/README.md) records coherence 1.000000 for alignment, 0.547661 for its specified half-circle arrangement and approximately zero for evenly spaced phases. With $\beta=12$, $\theta=0.55$, its recorded scores are 0.995504, 0.492983 and 0.001359. These are prior documented software outputs; this revision did not rerun them.
+The repository's separate eight-angle [synthetic demonstration](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/docs/demo/README.md) records coherence 1.000000 for alignment, 0.547661 for its specified half-circle arrangement and approximately zero for evenly spaced phases. With $\beta=12$, $\theta=0.55$, its recorded scores are 0.995504, 0.492983 and 0.001359. These are prior documented software outputs; the January check reproduced the three reported values to six decimal places.
 
 Two counterexamples constrain interpretation. First, duplicate a single synthetic oscillator across every channel. Their coherence can equal one without independent interacting processes or conscious access. A common clock, reference or source can similarly produce apparent alignment. Second, two perfectly phase-locked oscillators with a constant opposition of $\pi$ have zero instantaneous circular mean across the pair. Thus a small RIF value need not mean an absence of stable phase relationship. The present across-oscillator statistic is not interchangeable with a statistic that averages pairwise phase differences over time or trials.
 
@@ -53,7 +59,8 @@ Two counterexamples constrain interpretation. First, duplicate a single syntheti
 | The unweighted toy function has aligned/opposed checks | [Numerical tests](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/tests/test_rif.py) | Narrow examples, not full domain validation |
 | Harmonic outputs have basic shape coverage | [Harmonic test](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/tests/test_harmonics.py) | Not a validated connectome construction |
 | A synthetic demo has recorded inputs, outputs and source hashes | [Demo record](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/docs/demo/README.md) | No participant or consciousness evidence |
-| Weighted 1D broadcasting is inconsistent with the formula | [Source lines 27–41](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/src/rif/rif.py#L27-L41), derivation above | Static finding; no execution in this audit |
+| The November one-dimensional calculation mishandled weights | [Source lines 27–41](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/rif-project/src/rif/rif.py#L27-L41), derivation above | Static finding in the November audit |
+| The revised calculation handles weighting and scaling | [Regression tests](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/main/rif-project/tests/test_rif.py) | Synthetic phase arrays only |
 | RIF predicts conscious access or explains its mechanism | No study result supplied by this repository | Research question only |
 
 For a deliberate reproduction, inspect the fixed [quickstart](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/215e12593b2b15b57fbfc164b944162ffb04d434/README.md). In a checkout of the baseline, using Python 3.10 or later and an isolated environment:
@@ -68,9 +75,9 @@ cd ..
 python scripts/readme_demo.py
 ~~~
 
-The activation command is for a POSIX shell. Installation can retrieve dependencies. Record the commit, Python/NumPy/SciPy versions, resolved dependencies, command output and platform; compare with the prior demo's recorded environment rather than assuming numerical identity across versions. No repository code was executed for this documentation audit.
+The activation command is for a POSIX shell. Installation can retrieve dependencies. Record the commit, Python/NumPy/SciPy versions, resolved dependencies, command output and platform; compare with the prior demo's recorded environment rather than assuming numerical identity across versions. The November documentation audit used static inspection.
 
-A useful first engineering gate is a dimension-aware contract with tests for scalar and multidimensional reductions, weight scaling, phase rotation, permutation, opposed phases and invalid data. Such tests would assess the numerical contract, not the biological hypothesis. Their absence must not be filled by inventing experimental evidence.
+To reproduce the January numerical checks, repeat the commands on the revision containing the addendum. Compare the scalar and multidimensional results, the effect of a common rotation or permutation, the response to changes in weight units, and the rejection of undefined means. The tests cannot determine whether the phases measure the proposed phenomenon.
 
 ## Related work and precise relationship to RIF
 
