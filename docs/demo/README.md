@@ -53,8 +53,10 @@ read from commit
 [`ae51522058ccdfd117f014d10b08e2ad9a389229`](https://github.com/Albertito-AI/AlberTito-MasterMind/commit/ae51522058ccdfd117f014d10b08e2ad9a389229).
 The original numerical implementation's SHA-256 was
 `17104a14a145ab58f9efb68c12b128b076c00ecf7d40caebeb2bdb3679d7fc51`.
-After the weighted-axis correction, Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0
+After the axis and scaling corrections, Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0
 reproduced the same unweighted values and SVG. The JSON records the updated
 module digest under `source_module_sha256`.
 
-These three fixtures establish neither general performance nor scientific validity.
+The three examples use equal weights. The [weighted example](../../rif-project/README.md#weighted-circular-coherence)
+and [tests](../../rif-project/tests/test_rif.py) separately cover opposition, scaling
+and invalid input. These calculations establish no biological result.
