@@ -8,3 +8,10 @@ Prepared for Albert Tan Sin Hon with AI assistance. Foundational paper: 2 Novemb
 
 The [versioned publication source](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/main/wiki/Whitepaper.md) and [publication notes](https://github.com/Albertito-AI/AlberTito-MasterMind/blob/main/wiki/README.md) identify the update process. The [inspected implementation baseline](https://github.com/Albertito-AI/AlberTito-MasterMind/tree/215e12593b2b15b57fbfc164b944162ffb04d434) identifies the earlier code examined in November.
 
+## Test the argument
+
+**Two readings point in opposite directions. One has three times the weight of the other. What strength remains?**
+
+Try the readings at zero and 180 degrees. Then give them equal weights. Which part of the result no longer has a unique interpretation?
+
+[Open the exercise, check the sources and compare your answer](https://albertito-ai.github.io/Albertito-AI/projects/#try-AlberTito-MasterMind). The exercise uses a dated source snapshot. Treat the paper and later software changes as separate records.
